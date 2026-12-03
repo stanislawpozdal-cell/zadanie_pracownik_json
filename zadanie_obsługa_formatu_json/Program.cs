@@ -12,7 +12,7 @@ try
     File.WriteAllText("pracownik.json",json );
     string json1 = File.ReadAllText("pracownik.json");
     Pracownik Pracownik2 = JsonSerializer.Deserialize<Pracownik>(json1);
-    Console.WriteLine($"{Pracownik2.imie} {Pracownik2.nazwisko} {Pracownik2.stanowisko} {Pracownik2.wiek}");
+    Console.WriteLine($"Imię: {Pracownik2.imie}, Nazwisko: {Pracownik2.nazwisko}, Stanowisko: {Pracownik2.stanowisko}, Wiek: {Pracownik2.wiek}");
 
 }
 catch (Exception ex)
