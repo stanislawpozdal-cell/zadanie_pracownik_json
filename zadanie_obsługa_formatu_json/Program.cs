@@ -9,8 +9,8 @@ try
 {
 
     string json = JsonSerializer.Serialize( Pracownik1 );
-    File.WriteAllText("pracownik.json",json );
-    string json1 = File.ReadAllText("pracownik.json");
+    File.WriteAllText("./pracownik.json",json );
+    string json1 = File.ReadAllText("./pracownik.json");
     Pracownik Pracownik2 = JsonSerializer.Deserialize<Pracownik>(json1);
     Console.WriteLine($"Imię: {Pracownik2.imie}, Nazwisko: {Pracownik2.nazwisko}, Stanowisko: {Pracownik2.stanowisko}, Wiek: {Pracownik2.wiek}");
 
