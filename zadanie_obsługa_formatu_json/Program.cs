@@ -8,6 +8,21 @@ Pracownik Pracownik3 = new("Krzysztof", "Nowak", "SeniorDEV", 45);
 Pracownik Pracownik4 = new("Jakub", "Nowak", "Starszy klepacz kodu", 50);
 List<Pracownik> pracownicy = [Pracownik1, Pracownik2, Pracownik3, Pracownik4];
 
+void WypiszPracownikow()
+{
+    string json1 = File.ReadAllText("./pracownicy.json");
+    List<Pracownik> pracownicy = JsonSerializer.Deserialize<List<Pracownik>>(json1);
+    int id = 1;
+    foreach (Pracownik item in pracownicy)
+    {
+        Console.WriteLine($"\nID: {id}," +
+            $" Imię: {item.imie}," +
+            $" Nazwisko: {item.nazwisko}," +
+            $" Stanowisko: {item.stanowisko}," +
+            $" Wiek: {item.wiek}\n");
+        id++;
+    }
+}
 try
 {
     while (true)
@@ -15,7 +30,8 @@ try
         Console.WriteLine("Wybierz opcję:");
         Console.WriteLine("1. Dodaj pracownika");
         Console.WriteLine("2. Wyświetl pracowników");
-        Console.WriteLine("3. Zakończ program");
+        Console.WriteLine("3. Usuń pracownika");
+        Console.WriteLine("4. Zakończ program");
         string opcja = Console.ReadLine();
         switch (opcja)
         {
@@ -55,17 +71,32 @@ try
                 File.WriteAllText("./pracownicy.json", json);
                 break;
             case "2":
-                int id = 1;
-                string json1 = File.ReadAllText("./pracownicy.json");
-                List<Pracownik> Pracownicy2 = JsonSerializer.Deserialize<List<Pracownik>>(json1);
-                int pracownik_id = 1;
-                foreach (Pracownik item in Pracownicy2)
-                {
-                    Console.WriteLine($"\nID: {id}, Imię: {item.imie}, Nazwisko: {item.nazwisko}, Stanowisko: {item.stanowisko}, Wiek: {item.wiek}\n");
-                    id++;
-                }
+                WypiszPracownikow();
                 break;
             case "3":
+                WypiszPracownikow();
+                Console.Write("\nPodaj ID pracownika do usunięcia: ");
+                if (int.TryParse(Console.ReadLine(), out int idDoUsuniecia))
+                {
+                    try
+                    {
+                        pracownicy.RemoveAt(idDoUsuniecia - 1);
+                    }
+                    catch (ArgumentOutOfRangeException)
+                    {
+                        Console.WriteLine("Nieprawidłowe ID. Spróbuj ponownie.");
+                        break;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Nieprawidłowe ID. Spróbuj ponownie.");
+                    break;
+                }
+                string json2 = JsonSerializer.Serialize(pracownicy);
+                File.WriteAllText("./pracownicy.json", json2);
+                break;
+            case "4":
                 return;
             default:
                 Console.WriteLine("\nNieprawidłowa opcja. Spróbuj ponownie.\n");
