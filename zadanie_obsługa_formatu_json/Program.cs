@@ -8,6 +8,17 @@ Pracownik Pracownik3 = new("Krzysztof", "Nowak", "SeniorDEV", 45);
 Pracownik Pracownik4 = new("Jakub", "Nowak", "Starszy klepacz kodu", 50);
 List<Pracownik> pracownicy = [Pracownik1, Pracownik2, Pracownik3, Pracownik4];
 
+try
+{
+    string json = JsonSerializer.Serialize(pracownicy);
+    File.WriteAllText("./pracownicy.json", json);
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}
+
+
 void WypiszPracownikow()
 {
     string json1 = File.ReadAllText("./pracownicy.json");
@@ -40,28 +51,28 @@ try
                 string imie = Console.ReadLine();
                 if(string.IsNullOrWhiteSpace(imie))
                 {
-                    Console.WriteLine("Imię nie może być puste. Spróbuj ponownie.");
+                    Console.WriteLine("\nImię nie może być puste. Spróbuj ponownie.\n");
                     break;
                 }
                 Console.Write("Podaj nazwisko pracownika: ");
                 string nazwisko = Console.ReadLine();
                 if (string.IsNullOrWhiteSpace(nazwisko))
                 {
-                    Console.WriteLine("Nazwisko nie może być puste. Spróbuj ponownie.");
+                    Console.WriteLine("\nNazwisko nie może być puste. Spróbuj ponownie.\n");
                     break;
                 }
                 Console.Write("Podaj stanowisko pracownika: ");
                 string stanowisko = Console.ReadLine();
                 if (string.IsNullOrWhiteSpace(stanowisko))
                 {
-                    Console.WriteLine("Stanowisko nie może być puste. Spróbuj ponownie.");
+                    Console.WriteLine("\nStanowisko nie może być puste. Spróbuj ponownie.\n");
                     break;
                 }
                 Console.Write("Podaj wiek pracownika: ");
                 int wiek = int.Parse(Console.ReadLine());
-                if (0 >= wiek || wiek > 100)
+                if (16 >= wiek || wiek > 100)
                 {
-                    Console.WriteLine("Wiek musi być większy od zera i mniejszy od 100. Spróbuj ponownie.");
+                    Console.WriteLine("\nWiek musi być większy bądź równy 16 i mniejszy od 100. Spróbuj ponownie.\n");
                     break;
                 }
                 Console.Write("\n");
