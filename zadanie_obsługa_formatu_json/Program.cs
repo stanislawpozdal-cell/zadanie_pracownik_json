@@ -1,27 +1,80 @@
 ﻿using zadanie_obsługa_formatu_json;
-using System.IO;
 using System.Text.Json;
 
 
 Pracownik Pracownik1 = new("Adam", "Nowak", "JuniorDEV", 26);
-Pracownik Pracownik2 = new("Adam", "Nowak", "JuniorDEV", 26);
-Pracownik Pracownik3 = new("Adam", "Nowak", "JuniorDEV", 26);
-Pracownik Pracownik4 = new("Adam", "Nowak", "JuniorDEV", 26);
-
+Pracownik Pracownik2 = new("Jan", "Kowalski", "Klepacz kodu", 30);
+Pracownik Pracownik3 = new("Krzysztof", "Nowak", "SeniorDEV", 45);
+Pracownik Pracownik4 = new("Jakub", "Nowak", "Starszy klepacz kodu", 50);
+List<Pracownik> pracownicy = [Pracownik1, Pracownik2, Pracownik3, Pracownik4];
 
 try
 {
-
-    string json = JsonSerializer.Serialize(Pracownik1);
-    File.WriteAllText("./pracownik.json", json);
-    string json1 = File.ReadAllText("./pracownik.json");
-    //Pracownik Pracownik2 = JsonSerializer.Deserialize<Pracownik>(json1);
-    Console.WriteLine($"Imię: {Pracownik2.imie}, Nazwisko: {Pracownik2.nazwisko}, Stanowisko: {Pracownik2.stanowisko}, Wiek: {Pracownik2.wiek}");
-
+    while (true)
+    {
+        Console.WriteLine("Wybierz opcję:");
+        Console.WriteLine("1. Dodaj pracownika");
+        Console.WriteLine("2. Wyświetl pracowników");
+        Console.WriteLine("3. Zakończ program");
+        string opcja = Console.ReadLine();
+        switch (opcja)
+        {
+            case "1":
+                Console.Write("\nPodaj imię pracownika: ");
+                string imie = Console.ReadLine();
+                if(string.IsNullOrWhiteSpace(imie))
+                {
+                    Console.WriteLine("Imię nie może być puste. Spróbuj ponownie.");
+                    break;
+                }
+                Console.Write("Podaj nazwisko pracownika: ");
+                string nazwisko = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(nazwisko))
+                {
+                    Console.WriteLine("Nazwisko nie może być puste. Spróbuj ponownie.");
+                    break;
+                }
+                Console.Write("Podaj stanowisko pracownika: ");
+                string stanowisko = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(stanowisko))
+                {
+                    Console.WriteLine("Stanowisko nie może być puste. Spróbuj ponownie.");
+                    break;
+                }
+                Console.Write("Podaj wiek pracownika: ");
+                int wiek = int.Parse(Console.ReadLine());
+                if (0 >= wiek || wiek > 100)
+                {
+                    Console.WriteLine("Wiek musi być większy od zera i mniejszy od 100. Spróbuj ponownie.");
+                    break;
+                }
+                Console.Write("\n");
+                Pracownik nowyPracownik = new Pracownik(imie, nazwisko, stanowisko, wiek);
+                pracownicy.Add(nowyPracownik);
+                string json = JsonSerializer.Serialize(pracownicy);
+                File.WriteAllText("./pracownicy.json", json);
+                break;
+            case "2":
+                int id = 1;
+                string json1 = File.ReadAllText("./pracownicy.json");
+                List<Pracownik> Pracownicy2 = JsonSerializer.Deserialize<List<Pracownik>>(json1);
+                int pracownik_id = 1;
+                foreach (Pracownik item in Pracownicy2)
+                {
+                    Console.WriteLine($"\nID: {id}, Imię: {item.imie}, Nazwisko: {item.nazwisko}, Stanowisko: {item.stanowisko}, Wiek: {item.wiek}\n");
+                    id++;
+                }
+                break;
+            case "3":
+                return;
+            default:
+                Console.WriteLine("\nNieprawidłowa opcja. Spróbuj ponownie.\n");
+                break;
+        }
+    }
 }
 catch (Exception ex)
 {
-
     Console.WriteLine(ex.Message);
 }
 
