@@ -11,9 +11,9 @@ List<Pracownik> pracownicy = [Pracownik1, Pracownik2, Pracownik3, Pracownik4];
 void WypiszPracownikow()
 {
     string json1 = File.ReadAllText("./pracownicy.json");
-    List<Pracownik> pracownicy = JsonSerializer.Deserialize<List<Pracownik>>(json1);
+    List<Pracownik> pracownicy_fn = JsonSerializer.Deserialize<List<Pracownik>>(json1);
     int id = 1;
-    foreach (Pracownik item in pracownicy)
+    foreach (Pracownik item in pracownicy_fn)
     {
         Console.WriteLine($"\nID: {id}," +
             $" Imię: {item.imie}," +
